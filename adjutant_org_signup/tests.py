@@ -149,7 +149,7 @@ class RegistrationDetailsSerializerTests(AdjutantTestCase):
                             "min_length": 3,
                         },
                         "phone": {
-                            "type": "char",
+                            "type": "tel",
                             "required": False,
                             "pattern": r"^\+?[0-9\s().-]{7,25}$",
                         },

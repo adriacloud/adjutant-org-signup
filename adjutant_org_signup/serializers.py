@@ -20,7 +20,7 @@ DEFAULT_REGISTRATION_FIELDS = {
     "first_name": {"type": "char", "required": True, "max_length": 100},
     "last_name": {"type": "char", "required": True, "max_length": 100},
     "organization": {"type": "char", "required": True, "max_length": 200},
-    "phone": {"type": "char", "required": False, "max_length": 50},
+    "phone": {"type": "tel", "required": False, "max_length": 50},
     "title": {"type": "char", "required": False, "max_length": 100},
 }
 
@@ -43,7 +43,7 @@ def _build_serializer_field(spec):
     required = spec.get("required", True)
     kwargs = {"required": required}
 
-    if field_type == "char":
+    if field_type in ("char", "tel"):
         if "max_length" in spec:
             kwargs["max_length"] = spec["max_length"]
         if "min_length" in spec:
