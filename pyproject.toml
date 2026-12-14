@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adjutant-org-signup"
+version = "0.1.0"
+description = "Adjutant feature set plugin for registration with multi-domain support."
+authors = [
+  { name="Adria Cloud Services", email="contact@adria-cloud.com" },
+]
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    "python-adjutant",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/adriacloud/adjutant-org-signup"
+"Bug Tracker" = "https://github.com/adriacloud/adjutant-org-signup/issues"
+
+[project.entry-points."adjutant.feature_sets"]
+org_signup = "adjutant_org_signup.features:OrgSignUpFeatureSet"
+
+[tool.setuptools.packages.find]
+include = ["adjutant_org_signup", "adjutant_org_signup.*"]
