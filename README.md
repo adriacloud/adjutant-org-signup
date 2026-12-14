@@ -104,6 +104,8 @@ workflow:
 Supported `type` values are `char` (default), `tel`, `email`, `boolean`,
 `integer`, and `choice` (with a `choices` list). `char` and `tel` fields also
 support optional `min_length`, `max_length`, and `pattern` (a regular expression
-string), and optional fields of any type accept `default`. Set
-`store_in_keystone: false` to keep registration metadata only in Adjutant task
-records without updating Keystone user attributes.
+string). `boolean` fields support optional `must_be_true: true` (useful for
+Terms of Service / GDPR consent checkboxes, since DRF accepts `false` for a
+plain `required: true` boolean), and optional fields of any type accept
+`default`. Set `store_in_keystone: false` to keep registration metadata only in
+Adjutant task records without updating Keystone user attributes.

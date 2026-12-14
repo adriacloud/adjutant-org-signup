@@ -37,6 +37,12 @@ def get_configured_registration_fields():
     return configured or DEFAULT_REGISTRATION_FIELDS
 
 
+def _validate_must_be_true(value):
+    """Validator requiring a boolean field to be True."""
+    if value is not True:
+        raise serializers.ValidationError("This field must be accepted.")
+
+
 def _build_serializer_field(spec):
     """Build a DRF serializer field from a config specification dict."""
     field_type = spec.get("type", "char")
@@ -64,6 +70,8 @@ def _build_serializer_field(spec):
     if field_type == "boolean":
         if not required:
             kwargs["default"] = spec.get("default", False)
+        if spec.get("must_be_true"):
+            kwargs["validators"] = [_validate_must_be_true]
         return serializers.BooleanField(**kwargs)
 
     if field_type == "integer":

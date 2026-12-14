@@ -186,6 +186,40 @@ class RegistrationDetailsSerializerTests(AdjutantTestCase):
             valid_omitted_phone.is_valid(), valid_omitted_phone.errors
         )
 
+    @conf_utils.modify_conf(
+        CONF,
+        operations={
+            "adjutant.workflow.action_defaults."
+            "RegistrationDetailsAction.fields": [
+                {
+                    "operation": "override",
+                    "value": {
+                        "privacy_agreed": {
+                            "type": "boolean",
+                            "required": True,
+                            "must_be_true": True,
+                        },
+                    },
+                },
+            ],
+        },
+    )
+    def test_boolean_must_be_true(self):
+        missing = RegistrationDetailsSerializer(data={})
+        self.assertFalse(missing.is_valid())
+        self.assertIn("privacy_agreed", missing.errors)
+
+        rejected = RegistrationDetailsSerializer(
+            data={"privacy_agreed": False}
+        )
+        self.assertFalse(rejected.is_valid())
+        self.assertIn("privacy_agreed", rejected.errors)
+
+        accepted = RegistrationDetailsSerializer(
+            data={"privacy_agreed": True}
+        )
+        self.assertTrue(accepted.is_valid(), accepted.errors)
+
 
 @mock.patch("adjutant.common.user_store.IdentityManager", FakeOrgManager)
 class RegistrationDetailsActionTests(AdjutantTestCase):
