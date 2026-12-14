@@ -5,6 +5,9 @@ metadata (defaulting to `first_name`, `last_name`, `organization`, `phone`,
 and `title`) and optionally provisions a dedicated Keystone domain per
 organization.
 
+For UI implementation check the companion Horizon `adjutant-ui` form plugin
+[adjutant-ui-org-signup](https://github.com/adriacloud/adjutant-ui-org-signup).
+
 ## Installation
 
 Install the package into Adjutant's Python environment:
