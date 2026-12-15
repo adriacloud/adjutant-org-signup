@@ -21,7 +21,7 @@ DEFAULT_REGISTRATION_FIELDS = {
     "last_name": {"type": "char", "required": True, "max_length": 100},
     "organization": {"type": "char", "required": True, "max_length": 200},
     "phone": {"type": "tel", "required": False, "max_length": 50},
-    "title": {"type": "char", "required": False, "max_length": 100},
+    "job_title": {"type": "char", "required": False, "max_length": 100},
 }
 
 

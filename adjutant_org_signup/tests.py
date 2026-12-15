@@ -74,7 +74,7 @@ class RegistrationDetailsSerializerTests(AdjutantTestCase):
                 "last_name": "Smith",
                 "organization": "Acme Corp",
                 "phone": "+1-555-0100",
-                "title": "Cloud Architect",
+                "job_title": "Cloud Architect",
             }
         )
         self.assertTrue(serializer.is_valid(), serializer.errors)
@@ -89,7 +89,7 @@ class RegistrationDetailsSerializerTests(AdjutantTestCase):
         )
         self.assertTrue(serializer.is_valid(), serializer.errors)
         self.assertEqual(serializer.validated_data["phone"], "")
-        self.assertEqual(serializer.validated_data["title"], "")
+        self.assertEqual(serializer.validated_data["job_title"], "")
 
     def test_missing_required_fields_fails(self):
         serializer = RegistrationDetailsSerializer(data={"phone": "123"})
@@ -230,7 +230,7 @@ class RegistrationDetailsActionTests(AdjutantTestCase):
             "last_name": "Smith",
             "organization": "Acme Corp",
             "phone": "+1-555-0100",
-            "title": "Engineer",
+            "job_title": "Engineer",
         }
 
     @conf_utils.modify_conf(
@@ -259,7 +259,7 @@ class RegistrationDetailsActionTests(AdjutantTestCase):
         self.assertEqual(admin.last_name, "Smith")
         self.assertEqual(admin.organization, "Acme Corp")
         self.assertEqual(admin.phone, "+1-555-0100")
-        self.assertEqual(admin.title, "Engineer")
+        self.assertEqual(admin.job_title, "Engineer")
         self.assertTrue(action.get_cache("keystone_updated"))
 
     @conf_utils.modify_conf(

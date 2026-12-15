@@ -2,7 +2,7 @@
 
 An Adjutant Feature Set plugin that captures configurable user registration
 metadata (defaulting to `first_name`, `last_name`, `organization`, `phone`,
-and `title`) and optionally provisions a dedicated Keystone domain per
+and `job_title`) and optionally provisions a dedicated Keystone domain per
 organization.
 
 For UI implementation check the companion Horizon `adjutant-ui` form plugin
@@ -70,7 +70,7 @@ When `create_domain_per_org` is `true`:
 Both options use `RegistrationDetailsAction` (included by default in Option 2's
 `OrgCreateProjectAndUser` task). By default, signups are validated for required
 `first_name`, `last_name`, and `organization` (with optional `phone` and
-`title`), stored on the task for admin review/follow-up, and written onto the
+`job_title`), stored on the task for admin review/follow-up, and written onto the
 Keystone user on approval.
 
 Both behavior and fields are configurable under
@@ -98,7 +98,7 @@ workflow:
           type: tel
           required: false
           max_length: 50
-        title:
+        job_title:
           type: char
           required: false
           max_length: 100
